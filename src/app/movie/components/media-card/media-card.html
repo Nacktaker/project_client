@@ -1,0 +1,12 @@
+<a [routerLink]="detailRoute()" class="card">
+  <div class="card-poster">
+    <img [src]="posterUrl()" [alt]="title()" loading="lazy" />
+    <div class="card-rating">
+      <span>{{ rating() }}<small>%</small></span>
+    </div>
+  </div>
+  <div class="card-info">
+    <p class="card-title">{{ title() }}</p>
+    <p class="card-date">{{ date() | slice: 0 : 4 }}</p>
+  </div>
+</a>

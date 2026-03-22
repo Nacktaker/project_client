@@ -1,0 +1,95 @@
+<div class="search-page">
+
+  <!-- SEARCH FORM (Signal-based) -->
+  <div class="search-hero">
+    <h1 class="search-title">🔍 ค้นหาภาพยนตร์และซีรีส์</h1>
+    <form
+      class="search-form"
+      (submit)="$event.preventDefault()"
+      (submit)="onSearch()"
+    >
+      <fieldset [disabled]="searchForm().disabled()" class="search-fieldset">
+        <input
+          type="text"
+          [formField]="searchForm.query"
+          placeholder="ค้นหาภาพยนตร์, ซีรีส์..."
+          class="search-input"
+          aria-label="Search"
+        />
+        <button type="button" class="btn-clear" (click)="clearSearch()" aria-label="Clear">
+          ✕
+        </button>
+        <button type="submit" class="btn-search">
+          ค้นหา
+        </button>
+      </fieldset>
+    </form>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="search-results-container">
+
+    @if (resource.isLoading()) {
+      <div class="loading-grid">
+        @for (i of [1,2,3,4,5,6,7,8]; track i) {
+          <div class="skeleton-card"></div>
+        }
+      </div>
+
+    } @else if (resource.hasValue() && resource.value()!.results.length > 0) {
+      <div class="results-header">
+        <p class="results-count">
+          พบ <strong>{{ totalResults() }}</strong> รายการ
+          @if (query()) {
+            สำหรับ "<strong>{{ query() }}</strong>"
+          }
+        </p>
+      </div>
+
+      <div class="media-grid">
+        @for (item of resource.value()!.results; track item.id) {
+          <app-media-card [item]="item" [mediaType]="item.media_type" />
+        }
+      </div>
+
+      <!-- PAGINATION -->
+      @if (totalPages() > 1) {
+        <nav class="pagination">
+          <a
+            [routerLink]="prevPage() ? [] : null"
+            [queryParams]="{ page: prevPage(), query: query() }"
+            queryParamsHandling="merge"
+            class="page-btn"
+            [class.disabled]="!prevPage()"
+          >
+            &#8249; ก่อนหน้า
+          </a>
+          <span class="page-info">หน้า {{ currentPage() }} / {{ totalPages() }}</span>
+          <a
+            [routerLink]="nextPage() ? [] : null"
+            [queryParams]="{ page: nextPage(), query: query() }"
+            queryParamsHandling="merge"
+            class="page-btn"
+            [class.disabled]="!nextPage()"
+          >
+            ถัดไป &#8250;
+          </a>
+        </nav>
+      }
+
+    } @else if (resource.hasValue() && resource.value()!.results.length === 0) {
+      <div class="empty-state">
+        <p class="empty-icon">🎬</p>
+        <p>ไม่พบผลลัพธ์สำหรับ "<strong>{{ query() }}</strong>"</p>
+        <p class="empty-hint">ลองค้นหาด้วยคำอื่น</p>
+      </div>
+
+    } @else if (!query()) {
+      <div class="empty-state">
+        <p class="empty-icon">🔍</p>
+        <p>พิมพ์ชื่อภาพยนตร์หรือซีรีส์ที่ต้องการค้นหา</p>
+      </div>
+    }
+
+  </div>
+</div>

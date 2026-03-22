@@ -1,0 +1,163 @@
+.search-page {
+  min-height: 100vh;
+}
+
+// ===== HERO =====
+.search-hero {
+  background: linear-gradient(135deg, #1a0a0a 0%, #0d0d0d 100%);
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.search-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 2rem;
+}
+
+.search-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.search-fieldset {
+  display: flex;
+  gap: 0.5rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  &:focus-within {
+    border-color: rgba(229, 9, 20, 0.5);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+  }
+
+  &[disabled] { opacity: 0.6; }
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+
+  &::placeholder { color: rgba(255, 255, 255, 0.35); }
+}
+
+.btn-clear {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+
+  &:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+}
+
+.btn-search {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover { background: #c40812; }
+}
+
+// ===== RESULTS =====
+.search-results-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.results-header {
+  margin-bottom: 1.5rem;
+}
+
+.results-count {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+  margin: 0;
+
+  strong { color: #fff; }
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+// Empty / loading states
+.empty-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: rgba(255, 255, 255, 0.45);
+
+  .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  strong { color: rgba(255, 255, 255, 0.75); }
+  .empty-hint { font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.6; }
+}
+
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+.skeleton-card {
+  aspect-ratio: 2/3;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #1a1a1a 25%, #242424 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.page-btn {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  padding: 0.55rem 1.4rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: background 0.2s;
+
+  &:hover:not(.disabled) { background: #e50914; }
+  &.disabled { opacity: 0.3; pointer-events: none; }
+}
+
+.page-info {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

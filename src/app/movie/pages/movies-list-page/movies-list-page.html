@@ -1,0 +1,68 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title">🎬 ภาพยนตร์</h1>
+
+    <!-- Tab Filter (Signal-based Form) -->
+    <div class="tab-group">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'popular'"
+        (click)="onTabChange('popular')"
+      >
+        ยอดนิยม
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'top_rated'"
+        (click)="onTabChange('top_rated')"
+      >
+        คะแนนสูงสุด
+      </button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  @if (activeResource().hasValue()) {
+    <div class="media-grid">
+      @for (movie of activeResource().value()!.results; track movie.id) {
+        <app-media-card [item]="movie" mediaType="movie" />
+      }
+    </div>
+
+    <!-- PAGINATION -->
+    <nav class="pagination">
+      <a
+        [routerLink]="prevPage() ? [] : null"
+        [queryParams]="{ page: prevPage(), tab: activeTab() }"
+        queryParamsHandling="merge"
+        class="page-btn"
+        [class.disabled]="!prevPage()"
+      >
+        &#8249; ก่อนหน้า
+      </a>
+
+      <span class="page-info">
+        หน้า {{ currentPage() }} / {{ totalPages() }}
+      </span>
+
+      <a
+        [routerLink]="nextPage() ? [] : null"
+        [queryParams]="{ page: nextPage(), tab: activeTab() }"
+        queryParamsHandling="merge"
+        class="page-btn"
+        [class.disabled]="!nextPage()"
+      >
+        ถัดไป &#8250;
+      </a>
+    </nav>
+
+  } @else if (activeResource().isLoading()) {
+    <div class="loading-grid">
+      @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  } @else if (activeResource().error()) {
+    <p class="error-msg">เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง</p>
+  }
+</div>
