@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/home" class="navbar-logo">
+      🎬 <span>CineMax</span>
+    </a>
+
+    <ul class="navbar-links">
+      <li>
+        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          หน้าแรก
+        </a>
+      </li>
+      <li>
+        <a routerLink="/movies" routerLinkActive="active">ภาพยนตร์</a>
+      </li>
+      <li>
+        <a routerLink="/tv" routerLinkActive="active">TV Series</a>
+      </li>
+      <li>
+        <a routerLink="/search" routerLinkActive="active">ค้นหา</a>
+      </li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,77 @@
+<!-- HERO BANNER -->
+@if (nowPlaying.hasValue() && heroMovie(); as movie) {
+  <section class="hero" [style.background-image]="'url(' + heroBackdrop() + ')'">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-info">
+        <img class="hero-poster" [src]="heroPoster()" [alt]="movie.title" />
+        <div class="hero-text">
+          <h1 class="hero-title">{{ movie.title }}</h1>
+          <p class="hero-overview">{{ movie.overview }}</p>
+          <div class="hero-meta">
+            <span class="hero-rating">⭐ {{ heroRating() }}%</span>
+            <span class="hero-year">{{ movie.release_date | slice: 0 : 4 }}</span>
+          </div>
+          <div class="hero-actions">
+            <a [routerLink]="['/movies', movie.id]" class="btn-primary">ดูรายละเอียด</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="hero-dots">
+      @for (item of nowPlaying.value().results; track item.id; let i = $index) {
+        @if (i < 10) {
+          <button
+            class="dot"
+            [class.active]="i === heroIndex()"
+            (click)="setHero(i)"
+          ></button>
+        }
+      }
+    </div>
+
+    <!-- Arrows -->
+    <button class="hero-arrow hero-arrow--prev" (click)="prevHero()">&#8249;</button>
+    <button class="hero-arrow hero-arrow--next" (click)="nextHero()">&#8250;</button>
+  </section>
+} @else if (nowPlaying.isLoading()) {
+  <div class="hero-skeleton"></div>
+}
+
+<!-- POPULAR MOVIES -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">🎬 ภาพยนตร์ยอดนิยม</h2>
+    <a routerLink="/movies" class="section-more">ดูทั้งหมด →</a>
+  </div>
+
+  @if (popular.hasValue()) {
+    <div class="media-grid">
+      @for (movie of popular.value().results.slice(0, 12); track movie.id) {
+        <app-media-card [item]="movie" mediaType="movie" />
+      }
+    </div>
+  } @else if (popular.isLoading()) {
+    <div class="loading-text">กำลังโหลด...</div>
+  }
+</section>
+
+<!-- POPULAR TV -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">📺 TV Series ยอดนิยม</h2>
+    <a routerLink="/tv" class="section-more">ดูทั้งหมด →</a>
+  </div>
+
+  @if (popularTv.hasValue()) {
+    <div class="media-grid">
+      @for (show of popularTv.value().results.slice(0, 12); track show.id) {
+        <app-media-card [item]="show" mediaType="tv" />
+      }
+    </div>
+  } @else if (popularTv.isLoading()) {
+    <div class="loading-text">กำลังโหลด...</div>
+  }
+</section>
