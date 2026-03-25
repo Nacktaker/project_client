@@ -1,0 +1,113 @@
+@if (resource.isLoading()) {
+  <div class="detail-skeleton">
+    <div class="skeleton-backdrop"></div>
+  </div>
+} @else if (resource.error()) {
+  <div class="error-state">
+    <p>ไม่สามารถโหลดข้อมูลได้</p>
+    <a routerLink="/tv" class="btn-back">← กลับ</a>
+  </div>
+} @else if (resource.hasValue()) {
+
+  <div class="detail-hero" [style.background-image]="'url(' + backdropUrl() + ')'">
+    <div class="detail-hero-overlay"></div>
+    <div class="detail-hero-content">
+      <img class="detail-poster" [src]="posterUrl()" [alt]="resource.value()!.name" />
+
+      <div class="detail-info">
+        <h1 class="detail-title">{{ resource.value()!.name }}</h1>
+
+        @if (resource.value()!.tagline) {
+          <p class="detail-tagline">{{ resource.value()!.tagline }}</p>
+        }
+
+        <div class="detail-genres">
+          @for (genre of resource.value()!.genres; track genre.id) {
+            <span class="genre-badge">{{ genre.name }}</span>
+          }
+        </div>
+
+        <div class="detail-meta">
+          <div class="meta-item">
+            <div class="rating-circle" [class]="rating() >= 70 ? 'high' : rating() >= 50 ? 'mid' : 'low'">
+              <span>{{ rating() }}<small>%</small></span>
+            </div>
+            <span class="meta-label">คะแนน</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-value">{{ resource.value()!.first_air_date | slice: 0 : 4 }}</span>
+            <span class="meta-label">ปีที่ออก</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-value">{{ resource.value()!.number_of_seasons }}</span>
+            <span class="meta-label">ซีซัน</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-value">{{ resource.value()!.number_of_episodes }}</span>
+            <span class="meta-label">ตอน</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-value status-badge">{{ resource.value()!.status }}</span>
+            <span class="meta-label">สถานะ</span>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          @if (trailerUrl()) {
+            <a [href]="trailerUrl()" target="_blank" class="btn-trailer">▶ ดู Trailer</a>
+          }
+          <a routerLink="/tv" class="btn-back-outline">← กลับ</a>
+        </div>
+
+        <!-- Creators -->
+        @if (resource.value()!.created_by.length > 0) {
+          <div class="detail-creators">
+            @for (creator of resource.value()!.created_by; track creator.id) {
+              <div class="creator-item">
+                <span class="creator-name">{{ creator.name }}</span>
+                <span class="creator-role">Creator</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-main">
+      @if (resource.value()!.overview) {
+        <section class="overview-section">
+          <h2 class="section-label">เรื่องย่อ</h2>
+          <p class="overview-text">{{ resource.value()!.overview }}</p>
+        </section>
+      }
+
+      @if (cast().length > 0) {
+        <section class="cast-section">
+          <h2 class="section-label">นักแสดง</h2>
+          <div class="cast-grid">
+            @for (member of cast(); track member.id) {
+              <div class="cast-card">
+                <img
+                  [src]="getProfileUrl(member.profile_path)"
+                  [alt]="member.name"
+                  class="cast-photo"
+                  loading="lazy"
+                />
+                <div class="cast-info">
+                  <p class="cast-name">{{ member.name }}</p>
+                  <p class="cast-character">{{ member.character }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+}

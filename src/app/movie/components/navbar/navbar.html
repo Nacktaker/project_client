@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/home" class="navbar-logo">
+    <img src="https://scontent.fcnx1-1.fna.fbcdn.net/v/t1.15752-9/653963146_26464415463189494_3224835680183363824_n.png?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHtZoIreAU1_O-BYAgsKDOge2CyUZOs_jt7YLJRk6z-O0VXmxGfBGtodtMFkFIzYXTwF01Oh5oYRgCIU7Ms_8B3&_nc_ohc=uuhA5FtNzWAQ7kNvwGTPRq9&_nc_oc=AdpLHXNKcHfia1JL3JSw9XVwnkyOSJcFb4-oLKvb2wnuWG86a00c4X0E6LUTw7kCPeo&_nc_zt=23&_nc_ht=scontent.fcnx1-1.fna&_nc_ss=7a32e&oh=03_Q7cD4wFMtkhvd3LLpWLqPFBI3ihXPTf7CDhrguyeUJ46I20lxw&oe=69E73933" alt="NETGIFT " class="logo-img">
+    </a>
+
+    <ul class="navbar-links">
+      <li>
+        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+        </a>
+      </li>
+      <li>
+        <a routerLink="/movies" routerLinkActive="active">Movies</a>
+      </li>
+      <li>
+        <a routerLink="/tv" routerLinkActive="active">TV Series</a>
+      </li>
+      <li>
+        <a routerLink="/search" routerLinkActive="active">Search</a>
+      </li>
+    </ul>
+  </div>
+</nav>

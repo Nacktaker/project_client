@@ -1,0 +1,122 @@
+/* =========================================
+   CineMax Modern Movie Navbar Style
+   ========================================= */
+
+// กำหนดตัวแปรสีเพื่อให้ง่ายต่อการแก้ไข (เลือกสีแดงโทนหนัง)
+$primary-red: #e50914; // แดงสไตล์ Netflix
+$hover-red: #ff1f2a;
+$bg-black: #000000;
+$text-white: #fff;
+$text-gray: #b3b3b3;
+
+.navbar {
+  // 1. ทำให้ Navbar ใหญ่ขึ้นโดยการเพิ่ม padding บน-ล่าง
+  // และทำให้พื้นหลังดำสนิท ลอยทับเนื้อหา (ถ้าต้องการ)
+  background-color: $bg-black;
+  padding: 20px 0; // เพิ่มความสูงจากเดิม
+  width: 100%;
+  height: 80px;
+  position: center; // ให้ Navbar ติดอยู่ด้านบนตลอด
+  top: 0;
+  left: 0;
+  z-index: 1000; // ให้อยู่ชั้นบนสุด
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); // เพิ่มเงาให้ดูมีมิติ
+  transition: background-color 0.3s ease; // เผื่อทำ scroll effect ในอนาคต
+
+  .navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px; // จำกัดความกว้างเนื้อหาไม่ให้เต็มจอเกินไป
+    margin: 0 auto;
+    padding: 0 4%; // เว้นระยะขอบซ้ายขวา
+  }
+
+  // 2. ปรับแต่ง Logo ให้ดูเด่นและเท่ขึ้น
+  .navbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    letter-spacing: -1px; // บีบตัวอักษรนิดนึงให้ดูโมเดิร์น
+    color: $primary-red; // ใช้สีแดงหลัก
+    transition: transform 0.3s ease;
+
+    span {
+      // ตกแต่งคำว่า CineMax
+      font-family: 'Bebas Neue', sans-serif; // *แนะนำ: ใช้ Font ทรงสูงแบบโปสเตอร์หนัง (ต้อง Import font เองนะ)
+      // ถ้าไม่มี font ข้างบน ให้ใช้ Arial Black หรือ Impact แทน
+      // font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    // ใส่ Emoji กล้องถ่ายหนังแยกออกมา
+    // (ใน HTML ของคุณมี 🎬 อยู่แล้ว มันจะขยายตาม font-size)
+
+    &:hover {
+      transform: scale(1.05); // ขยายขนาดเล็กน้อยเวลา hover
+    }
+  }
+.logo-img{
+width: 230px;
+
+}
+
+  // 3. ปรับแต่งเมนูลิงก์
+  .navbar-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 50px; // เว้นระยะห่างระหว่างเมนู
+
+    li {
+      a {
+        text-decoration: none;
+        color: $text-gray; // สีเริ่มต้นเป็นสีเทา
+        font-size: 17px; // ขนาดตัวอักษรเมนู
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease, font-size 0.3s ease;
+        position: relative; // สำหรับทำเส้นใต้
+
+        // เอฟเฟกต์เวลา Hover
+        &:hover {
+          color: $text-white; // เปลี่ยนเป็นสีขาว
+        }
+
+        // เอฟเฟกต์ทำเส้นใต้สีแดงเวลา Hover
+        &::after {
+          content: '';
+          position: absolute;
+          width: 0;
+          height: 2px;
+          bottom: -5px;
+          left: 0;
+          background-color: $primary-red;
+          transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+          width: 100%; // แสดงเส้นใต้เต็มความกว้าง
+        }
+      }
+
+      // ปรับแต่งสไตล์เมื่อเมนูนั้นถูกเลือก (Active)
+      a.active {
+        color: $text-white;
+        font-weight: 700; // ทำให้ตัวหนาขึ้น
+
+        &::after {
+          width: 100%; // เส้นใต้ค้างไว้
+          height: 3px; // เส้นหนาขึ้นนิดนึง
+        }
+      }
+    }
+  }
+}
+
+// **ข้อแนะนำเพิ่มเติม:** เนื่องจากเราใช้ position: fixed
+// คุณต้องเพิ่ม padding-top ให้กับ body เพื่อไม่ให้เนื้อหาด้านล่างโดน Navbar ทับ
+// (ปรับค่าตามความสูงจริงของ Navbar คุณหลังแต่งเสร็จ)
+body {
+  padding-top: 90px; // สมมติว่า Navbar สูงประมาณนี้
+}
